@@ -96,32 +96,48 @@ HTML = """<!DOCTYPE html>
   /* CPU threads grid */
   .thread-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px;
   }
   .thread-cell {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
   }
-  .thread-label { font-size: 0.85rem; font-weight: bold; color: #ffffff; text-align: center; }
   .thread-bar-wrap {
     width: 100%;
     background: #000000;
     border: 3px solid transparent;
     border-radius: 4px;
-    height: 50px;
-    display: flex;
-    align-items: flex-end;
+    height: 56px;
+    position: relative;
     overflow: hidden;
   }
   .thread-bar {
+    position: absolute;
+    bottom: 0;
     width: 100%;
     background: var(--ltblue);
     transition: height 0.6s ease;
   }
-  .thread-pct { font-size: 0.75rem; font-weight: bold; color: black; }
+  .thread-label {
+    position: absolute;
+    top: 3px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #ffffff;
+    z-index: 1;
+  }
+  .thread-pct {
+    position: absolute;
+    bottom: 3px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #ffffff;
+    z-index: 1;
+  }
 
   /* Network */
   .net-stat { display: flex; justify-content: space-between; margin-bottom: 8px; }
@@ -235,10 +251,10 @@ es.onmessage = function(e) {
         threadDiv.innerHTML += `
           <div class="thread-cell">
             <div class="thread-bar-wrap">
+              <div class="thread-label">${i+1}</div>
               <div class="thread-bar" id="t${i}" style="height:0%"></div>
+              <div class="thread-pct" id="tp${i}">0%</div>
             </div>
-            <div class="thread-pct" id="tp${i}">0%</div>
-            <div class="thread-label">${i+1}</div>
           </div>`;
       });
     }
